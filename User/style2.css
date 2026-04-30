@@ -1,0 +1,231 @@
+:root {
+    --sidebar-bg: #0b4ea2;
+    --main-bg: #f8f9fc;
+    --white: #ffffff;
+    --text-main: #3a3b45;
+    --primary: #4e73df;
+    --danger: #e74a3b;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Kantumruy Pro', sans-serif;
+    background-color: var(--main-bg);
+    color: var(--text-main);
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: var(--sidebar-bg);
+    color: white;
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    padding: 25px;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1; /* ឱ្យ Menu រីកធំដើម្បីរុញ Logout ទៅក្រោម */
+    display: flex;
+    flex-direction: column;
+}
+
+.menu li {
+    padding: 15px 25px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.menu li a {
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.menu li i { width: 30px; font-size: 18px; }
+
+.menu li:hover, .menu li.active {
+    background: rgba(255,255,255,0.1);
+    border-left: 4px solid #f6c23e;
+}
+
+/* Logout Item */
+.logout-item {
+    margin-top: auto; /* រុញទៅបាតបង្អស់ */
+    background: rgba(231, 74, 59, 0.1);
+}
+
+.logout-item:hover {
+    background: var(--danger) !important;
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 250px;
+}
+
+.header {
+    background: var(--white);
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.header-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--sidebar-bg);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-profile i { font-size: 24px; color: #858796; }
+
+/* Dashboard Cards */
+.container {
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.icon-box {
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.badge {
+    font-size: 10px;
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 2px 8px;
+    border-radius: 10px;
+    text-transform: uppercase;
+}
+
+.card-body h3 {
+    margin: 15px 0 5px;
+    font-size: 16px;
+    color: #5a5c69;
+}
+
+.count-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--text-main);
+}
+
+.card-body p {
+    font-size: 12px;
+    color: #858796;
+    margin: 0;
+}
+
+.btn-detail {
+    width: 100%;
+    margin-top: 15px;
+    padding: 8px;
+    border: none;
+    border-radius: 6px;
+    background: #f8f9fc;
+    color: var(--primary);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: 'Kantumruy Pro';
+}
+
+.btn-detail:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* Responsive */
+/* @media (max-width: 768px) {
+    .sidebar { width: 70px; }
+    .sidebar span, .header-title { display: none; }
+    .main-content { margin-left: 70px; }
+}
+
+#menu-btn {
+    display: block !important;
+} */
+
+#menu-btn {
+        display: block !important;
+    }
+
+    /* នៅលើ Desktop: បន្ថែម Class សម្រាប់លាក់ Sidebar */
+    @media (min-width: 769px) {
+        .sidebar.collapsed {
+            left: -260px; /* រុញទៅឆ្វេង (ដកកម្ពស់ Sidebar របស់អ្នក) */
+        }
+        .main-content.expanded {
+            margin-left: 0 !important;
+            width: 100%;
+        }
+    }
+
+    /* នៅលើ Phone: រក្សាលំនាំដើមដែលយើងធ្វើមុន */
+    @media (max-width: 768px) {
+        .sidebar {
+            left: -100% !important;
+            position: fixed !important;
+            z-index: 1001;
+        }
+        .sidebar.active {
+            left: 0 !important;
+        }
+        .main-content {
+            margin-left: 0 !important;
+        }
+    }
+
+    .overlay.active {
+        display: block;
+    }
